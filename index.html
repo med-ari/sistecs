@@ -1,0 +1,1194 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominando Ecuaciones y Sistemas Lineales: Un Desafío Completo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true
+        },
+        svg: {
+          fontCache: 'global'
+        },
+        chtml: {
+          displayAlign: 'left'
+        }
+      };
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #4f46e5; --primary-dark: #4338ca; --primary-light: #eef2ff;
+            --secondary-color: #64748b; --success-color: #10b981; --success-light: #ecfdf5;
+            --danger-color: #ef4444; --danger-light: #fef2f2; --warning-color: #f59e0b;
+            --light-bg: #f1f5f9; --border-color: #cbd5e1; --text-color: #1e293b;
+            --white: #ffffff; --progress-color-start: #4f46e5; --progress-color-end: #10b981;
+        }
+        @keyframes moveGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        body {
+            font-family: 'Inter', sans-serif; display: flex; justify-content: center;
+            align-items: flex-start; min-height: 100vh;
+            background: linear-gradient(-45deg, #6d28d9, #4f46e5, #d946ef, #10b981);
+            background-size: 400% 400%; animation: moveGradient 20s ease infinite;
+            margin: 0; padding: 2em 1em;
+        }
+        .main-wrapper { width: 100%; max-width: 900px; position: relative; }
+        .card { background: var(--white); padding: 2.5em; border-radius: 16px; box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15); animation: fadeIn 0.5s ease-out; }
+        .hidden { display: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDownFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        #category-selection-screen h2 { font-size: 2em; color: var(--primary-color); text-align: center; margin-top: 0; margin-bottom: 0.5em; }
+        #category-selection-screen .subtitle { text-align: center; color: var(--secondary-color); margin-bottom: 2em; font-size: 1.1em; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        #category-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5em; margin-bottom: 2.5em; }
+        .category-item { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; padding: 1.5em; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .category-item:hover:not(.completed) { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(79,70,229,0.1); border-color: var(--primary-color); }
+        .category-item h3 { margin: 0 0 0.5em 0; color: var(--primary-dark); font-size: 1.25em; }
+        .category-item p { margin: 0; color: var(--secondary-color); font-size: 0.95em; line-height: 1.5; }
+        .category-item.completed { border-color: var(--success-color); background-color: var(--success-light); cursor: default; }
+        .category-item.completed:hover { transform: none; box-shadow: none; }
+        .category-item.completed::before { content: '✔'; font-weight: bold; position: absolute; top: 1em; right: 1.2em; color: var(--success-color); font-size: 1.5em; }
+        .category-item .progress-info { margin-top: 1em; font-weight: bold; color: var(--success-color); }
+        #overall-progress-container { margin-top: 2em; text-align: center; border-top: 1px solid var(--border-color); padding-top: 2em;}
+        #overall-progress-container h3 { margin: 0 0 0.5em 0; color: var(--text-color); }
+        #overall-score { font-size: 1.2em; color: var(--secondary-color); }
+        #show-final-results-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--success-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; margin-top: 1em; }
+        #show-final-results-btn:hover { background-color: #059669; }
+
+        /* --- New Summary Card Styles --- */
+        #summary-container h2 { font-size: 1.8em; margin-top: 0; margin-bottom: 0.2em; color: var(--primary-color); }
+        #summary-container .subtitle { color: var(--secondary-color); margin-top: 0; margin-bottom: 2em; }
+        .summary-section { margin-bottom: 2.5em; }
+        .summary-section h3 { font-size: 1.2em; font-weight: 700; color: var(--text-color); margin-bottom: 1em; padding-bottom: 0.5em; border-bottom: 2px solid var(--primary-light); display: flex; align-items: center; gap: 0.75em; }
+        .summary-key-concepts { line-height: 1.7; color: #374151; }
+        .summary-key-concepts p, .summary-key-concepts ul, .summary-key-concepts ol { margin-bottom: 1em; }
+        .summary-key-concepts ul, .summary-key-concepts ol { padding-left: 20px; }
+        .summary-key-concepts strong { color: var(--primary-dark); }
+        .summary-key-concepts mjx-container[display="true"] { background-color: rgba(79, 70, 229, 0.05); padding: 1em; border-radius: 8px; margin: 1em 0; }
+        .summary-tips-list { list-style: none; padding: 0; }
+        .summary-tips-list li { display: flex; align-items: flex-start; gap: 1em; margin-bottom: 1em; background-color: var(--primary-light); padding: 1em; border-radius: 8px; }
+        .summary-tips-list li::before { content: '💡'; font-size: 1.2em; line-height: 1.5; }
+        #summary-continue-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.2s; display: block; width: 100%; }
+        #summary-continue-btn:hover { background-color: var(--primary-dark); transform: scale(1.02); }
+
+        /* --- Main Quiz & Final Screen Styles --- */
+        #quiz-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em; }
+        #problem-header { color: var(--text-color); font-weight: 600; font-size: 1.1em; }
+        #score-counter { color: var(--success-color); font-weight: 600; font-size: 1em; background-color: var(--success-light); padding: 5px 10px; border-radius: 8px; }
+        #progress-container { width: 100%; background-color: #e2e8f0; border-radius: 10px; margin-bottom: 1.5em; height: 12px; overflow: hidden; }
+        #progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--progress-color-start), var(--progress-color-end)); border-radius: 10px; transition: width 0.6s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        #question-container { font-size: 1.15em; line-height: 1.7; margin: 1em 0; color: var(--text-color); text-align: justify; }
+        #question-container table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+        #question-container th, #question-container td { border: 1px solid var(--border-color); padding: 12px; text-align: center; }
+        #question-container th { background-color: var(--light-bg); font-weight: 600; }
+        #graph-container, .option-graph-canvas-container { width: 100%; max-width: 450px; margin: 1.5em auto; border-radius: 8px; overflow: hidden; }
+        #graph-container svg, .option-graph-canvas-container svg {max-width: 100%; height: auto; display: block; margin: 0 auto; background: white; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);}
+        #options-container { margin-top: 1.5em; display: flex; flex-direction: column; gap: 0.75em; }
+        .option-button { display: flex; align-items: center; gap: 1em; width: 100%; padding: 14px 18px; font-size: 1.05em; text-align: left; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; }
+        .option-button:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-button .label { font-weight: bold; color: var(--primary-color); }
+        .option-button .value { flex-grow: 1; }
+        .option-button.correct { border-color: var(--success-color); background-color: var(--success-light); }
+        .option-button.correct .label { color: var(--success-color); }
+        .option-button.incorrect { border-color: var(--danger-color); background-color: var(--danger-light); }
+        .option-button.incorrect .label { color: var(--danger-color); }
+        .option-button.disabled { cursor: not-allowed; }
+        .options-grid-with-graphs { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+        .option-block-graph { padding: 1em; border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; background-color: var(--white); }
+        .option-block-graph:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-block-graph.correct { border-color: var(--success-color)!important; background-color: var(--success-light); }
+        .option-block-graph.incorrect { border-color: var(--danger-color)!important; background-color: var(--danger-light); }
+        .option-block-graph .label { font-size: 1.2em; font-weight: bold; margin-bottom: 0.5em; color: var(--primary-color); }
+        #feedback-container { margin-top: 1.5em; padding: 1.2em; border-radius: 12px; display: none; animation: slideDownFade 0.4s ease-out; line-height: 1.7; text-align: justify; }
+        #feedback-container.correct { background-color: var(--success-light); border-left: 5px solid var(--success-color); }
+        #feedback-container.incorrect { background-color: var(--danger-light); border-left: 5px solid var(--danger-color); }
+        #feedback-title { display: flex; align-items: center; font-size: 1.2em; font-weight: 700; margin-bottom: 0.5em; }
+        #feedback-title svg { width: 24px; height: 24px; margin-right: 8px; }
+        #feedback-container.correct #feedback-title { color: var(--success-color); }
+        #feedback-container.incorrect #feedback-title { color: var(--danger-color); }
+        #navigation-container { display: flex; justify-content: flex-end; margin-top: 2em; }
+        #next-button, .nav-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; }
+        #next-button { visibility: hidden; opacity: 0; }
+        #next-button.visible { visibility: visible; opacity: 1; }
+        #next-button:hover, .nav-btn:hover { background-color: var(--primary-dark); }
+        #final-screen { text-align: center; animation: fadeIn 0.5s ease-out; }
+        #final-screen h2 { font-size: 2.2em; color: var(--primary-color); font-weight: 700; }
+        #final-screen p { font-size: 1.2em; }
+        .highlight { color: var(--primary-color); font-weight: 700; }
+        @media (max-width: 680px) { .options-grid-with-graphs { grid-template-columns: 1fr; } #category-list { grid-template-columns: 1fr; }}
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div id="category-selection-screen" class="card">
+            <h2>Dominando Ecuaciones y Sistemas Lineales: Un Desafío Completo</h2>
+            <p class="subtitle">Selecciona un tema para comenzar. Cada sección se enfoca en una habilidad clave. ¡Completa todas las secciones para demostrar tu maestría!</p>
+            <ul id="category-list"></ul>
+            <div id="overall-progress-container" class="hidden">
+                <h3>Progreso General</h3>
+                <p id="overall-score"></p>
+                <button id="show-final-results-btn" class="nav-btn hidden">Ver Resumen Final</button>
+            </div>
+        </div>
+
+        <div id="quiz-wrapper" class="hidden">
+            <div id="summary-container" class="card hidden">
+                <h2 id="summary-title"></h2>
+                <p class="subtitle">Prepárate para la siguiente sección.</p>
+
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-book-open" style="color: var(--primary-dark);"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                      Conceptos Clave y Fórmulas
+                    </h3>
+                    <div id="summary-key-concepts" class="summary-key-concepts"></div>
+                </div>
+                
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-zap" style="color: var(--warning-color);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                      Consejos para esta Sección
+                    </h3>
+                    <ul id="summary-tips-list" class="summary-tips-list"></ul>
+                </div>
+                
+                <button id="summary-continue-btn">Comenzar Problemas</button>
+            </div>
+
+            <div id="quiz-container" class="hidden card">
+                <div id="progress-container"><div id="progress-bar"></div></div>
+                <div id="quiz-header-bar">
+                    <div id="problem-header"></div>
+                    <div id="score-counter"></div>
+                </div>
+                <div id="question-container"></div>
+                <div id="graph-container"></div>
+                <div id="options-container"></div>
+                <div id="feedback-container"></div>
+                <div id="navigation-container"><button id="next-button">Siguiente →</button></div>
+            </div>
+
+            <div id="final-screen" class="hidden card">
+                <h2 id="final-title"></h2>
+                <p id="final-message"></p>
+                <p id="final-score" style="font-size: 2.5em; font-weight: bold; margin: 0.5em 0;"></p>
+                <p id="final-percentage" style="font-size: 1.5em;"></p>
+                <button id="back-to-menu-btn" class="nav-btn">Volver al Menú</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function renderMath() {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        setTimeout(() => window.MathJax.typesetPromise(), 0);
+      }
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const icons = {
+            check: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>`,
+            x: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
+        };
+        const summaries = {
+  "ai-cat-1756173477087-0": {
+    "title": "Fundamentos de Ecuaciones Lineales",
+    "key_concepts_html": "<p>Esta sección se centra en la resolución de ecuaciones lineales de una sola variable. Una <strong>ecuación lineal</strong> es aquella que puede ser escrita en la forma \\(ax + b = 0\\), donde \\(a\\) y \\(b\\) son constantes y \\(a \\neq 0\\). </p><p>Para resolverlas, el objetivo es <strong>despejar la variable</strong> aplicando operaciones inversas. Recuerda que cualquier operación realizada en un lado de la ecuación debe repetirse en el otro para mantener la igualdad.</p><strong>Fórmulas clave y propiedades:</strong><ul><li>Suma/Resta: \\(x + k = y \\implies x = y - k\\)</li><li>Multiplicación/División: \\(kx = y \\implies x = \\frac{y}{k}\\) (si \\(k \\neq 0\\))</li><li>Las ecuaciones con fracciones pueden simplificarse multiplicando todos los términos por el <strong>mínimo común múltiplo</strong> de los denominadores.</li></ul><p>Practica la traducción de problemas verbales sencillos a una expresión algebraica.</p>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1756173477087-1": {
+    "title": "Ecuaciones Fraccionarias y Manipulación Algebraica",
+    "key_concepts_html": "<p>En esta categoría, abordaremos ecuaciones que requieren una mayor manipulación algebraica, incluyendo aquellas donde la variable aparece en el denominador. Es fundamental identificar y <strong>manejar restricciones</strong>, como que los denominadores no pueden ser cero.</p><p>Para resolver <strong>ecuaciones fraccionarias</strong>, a menudo es útil:</p><ol><li>Encontrar un <strong>denominador común</strong>.</li><li>Multiplicar toda la ecuación por el denominador común para eliminar las fracciones.</li><li>Resolver la ecuación resultante.</li><li>Verificar las soluciones en la ecuación original para descartar <strong>soluciones extrañas</strong>.</li></ol><p>También se explorarán problemas que implican la manipulación de expresiones con múltiples variables, donde el objetivo es despejar una variable en términos de otras o simplificar una expresión compleja.</p>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1756173477087-2": {
+    "title": "Sistemas de Ecuaciones Lineales y su Interpretación",
+    "key_concepts_html": "<p>Esta sección introduce los <strong>sistemas de ecuaciones lineales</strong>, que son un conjunto de dos o más ecuaciones con dos o más incógnitas que deben satisfacerse simultáneamente. Nos centraremos en sistemas de 2x2 (dos ecuaciones, dos incógnitas).</p><p>Los métodos de resolución principales incluyen:</p><ul><li><strong>Sustitución:</strong> Despejar una variable de una ecuación y sustituirla en la otra.</li><li><strong>Eliminación (Reducción):</strong> Multiplicar una o ambas ecuaciones por un número para que al sumarlas se elimine una variable.</li><li><strong>Igualación:</strong> Despejar la misma variable de ambas ecuaciones e igualar las expresiones.</li></ul><p>Gráficamente, la solución de un sistema de dos ecuaciones lineales en dos variables representa el <strong>punto de intersección</strong> de las líneas que cada ecuación describe. Si las líneas son paralelas, no hay solución; si son la misma línea, hay infinitas soluciones.</p>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1756173477087-3": {
+    "title": "Aplicaciones Complejas de Sistemas de Ecuaciones",
+    "key_concepts_html": "<p>En esta última categoría, aplicarás tus conocimientos para resolver <strong>problemas verbales complejos</strong> que requieren la formulación de sistemas de ecuaciones lineales. La clave está en:</p><ol><li>Leer detenidamente el problema para identificar las <strong>incógnitas</strong> y asignarles variables.</li><li>Traducir las relaciones dadas en el problema a <strong>ecuaciones matemáticas</strong>.</li><li>Resolver el sistema de ecuaciones resultante utilizando el método más adecuado (sustitución, eliminación).</li><li>Interpretar la solución en el <strong>contexto del problema</strong>.</li></ol><p>Presta especial atención a las unidades, las proporciones (razones) y las condiciones específicas (como la suma total, diferencias de edad, o la cantidad de materiales) para construir el sistema correctamente. Estos problemas a menudo requieren un pensamiento crítico y una buena organización de la información.</p>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  }
+};
+        const allProblemsData = [
+  {
+    "text": "El valor de \\(x\\) en la ecuación \\(\\frac{x-2}{7} = 1\\) es:",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "9"
+      },
+      {
+        "text": "-5"
+      },
+      {
+        "text": "-9"
+      }
+    ],
+    "correct": 1,
+    "explanation": "<ol><li>La ecuación dada es \\(\\frac{x-2}{7} = 1\\).</li><li>Multiplicamos ambos lados por \\(7\\): \\(x-2 = 1 \\times 7\\).</li><li>Esto nos da \\(x-2 = 7\\).</li><li>Sumamos \\(2\\) a ambos lados: \\(x = 7 + 2\\).</li><li>Por lo tanto, \\(x = 9\\).</li></ol>",
+    "sourceFileName": "quiz_page_image.png",
+    "originalQuestionNumber": "12",
+    "internalId": "q-1756172483001-0.2535731387472423",
+    "id": "q-ai-cat-1756173477087-0-0"
+  },
+  {
+    "text": "A un número \n\\(x\\) se le suma dos y luego se multiplica por 13, resultando 169, entonces el valor de \n\\(x\\) es:",
+    "options": [
+      {
+        "text": "13"
+      },
+      {
+        "text": "15"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "11"
+      }
+    ],
+    "correct": 3,
+    "explanation": "<ol><li>Planteamos la ecuación según el enunciado: \"A un número \n\\(x\\) se le suma dos y luego se multiplica por 13, resultando 169\" se traduce a \n\\(13(x + 2) = 169\\).</li><li>Dividimos ambos lados de la ecuación por 13: \n\\(x + 2 = \\frac{169}{13}\\).</li><li>Calculamos la división: \n\\(x + 2 = 13\\).</li><li>Restamos 2 de ambos lados para despejar \n\\(x\\): \n\\(x = 13 - 2\\).</li><li>Finalmente, obtenemos el valor de \n\\(x\\): \n\\(x = 11\\).</li></ol>",
+    "sourceFileName": "quiz_page_1.png",
+    "originalQuestionNumber": "21",
+    "internalId": "q-1756172482690-0.8880981142862282",
+    "id": "q-ai-cat-1756173477087-0-1"
+  },
+  {
+    "text": "¿Cuál es la solución de la ecuación \\(\\frac{3}{5} + \\frac{x}{10} = \\frac{5}{6}\\)?",
+    "options": [
+      {
+        "text": "\\(\\frac{3}{7}\\)"
+      },
+      {
+        "text": "\\(\\frac{3}{10}\\)"
+      },
+      {
+        "text": "\\(\\frac{7}{3}\\)"
+      },
+      {
+        "text": "\\(5\\)"
+      }
+    ],
+    "correct": 2,
+    "explanation": "<ol><li>La ecuación dada es \\(\\frac{3}{5} + \\frac{x}{10} = \\frac{5}{6}\\).</li><li>Para eliminar los denominadores, encontramos el mínimo común múltiplo (MCM) de \\(5\\), \\(10\\) y \\(6\\), que es \\(30\\).</li><li>Multiplicamos toda la ecuación por \\(30\\): \\(30 \\left( \\frac{3}{5} \\right) + 30 \\left( \\frac{x}{10} \\right) = 30 \\left( \\frac{5}{6} \\right)\\).</li><li>Esto simplifica a: \\(18 + 3x = 25\\).</li><li>Restamos \\(18\\) de ambos lados: \\(3x = 25 - 18\\), lo que da \\(3x = 7\\).</li><li>Finalmente, dividimos por \\(3\\) para despejar \\(x\\): \\(x = \\frac{7}{3}\\).</li></ol>",
+    "sourceFileName": "image.jpeg",
+    "originalQuestionNumber": "9",
+    "internalId": "q-1756172480358-0.3381453185225137",
+    "id": "q-ai-cat-1756173477087-0-2"
+  },
+  {
+    "text": "¿Cuál es la solución de la ecuación \\(0,01x - 2\\frac{1}{20} = -\\frac{1}{2}\\)?",
+    "options": [
+      {
+        "text": "145"
+      },
+      {
+        "text": "35"
+      },
+      {
+        "text": "255"
+      },
+      {
+        "text": "155"
+      }
+    ],
+    "correct": 3,
+    "explanation": "<ol><li>La ecuación dada es \\(0,01x - 2\\frac{1}{20} = -\\frac{1}{2}\\).</li><li>Convertimos los términos a fracciones decimales o comunes: \\(0,01 = \\frac{1}{100}\\) y \\(2\\frac{1}{20} = \\frac{2 \\times 20 + 1}{20} = \\frac{41}{20}\\).</li><li>La ecuación se convierte en \\(\\frac{1}{100}x - \\frac{41}{20} = -\\frac{1}{2}\\).</li><li>Sumamos \\(\\frac{41}{20}\\) a ambos lados: \\(\\frac{1}{100}x = \\frac{41}{20} - \\frac{1}{2}\\).</li><li>Para restar las fracciones en el lado derecho, encontramos un denominador común, que es \\(20\\): \\(\\frac{1}{100}x = \\frac{41}{20} - \\frac{1 \\times 10}{2 \\times 10} = \\frac{41}{20} - \\frac{10}{20}\\).</li><li>Restamos las fracciones: \\(\\frac{1}{100}x = \\frac{31}{20}\\).</li><li>Multiplicamos ambos lados por \\(100\\) para despejar \\(x\\): \\(x = \\frac{31}{20} \\times 100\\).</li><li>Simplificamos: \\(x = 31 \\times \\frac{100}{20} = 31 \\times 5\\).</li><li>Por lo tanto, \\(x = 155\\).</li></ol>",
+    "sourceFileName": "quiz_page_image.png",
+    "originalQuestionNumber": "14",
+    "internalId": "q-1756172483001-0.5723463413685774",
+    "id": "q-ai-cat-1756173477087-0-3"
+  },
+  {
+    "text": "La edad de Paula es el doble de la edad que Camilo tenía hace \\(2\\) años. ¿Cuál de las siguientes ecuaciones representa esta información si \\(P\\) representa la edad de Paula y \\(C\\), la de Camilo?",
+    "options": [
+      {
+        "text": "\\(P = 2C - 2\\)"
+      },
+      {
+        "text": "\\(P = 2(C + 2)\\)"
+      },
+      {
+        "text": "\\(2P = C - 2\\)"
+      },
+      {
+        "text": "\\(P = 2(C - 2)\\)"
+      }
+    ],
+    "correct": 3,
+    "explanation": "<ol><li>Sea \\(P\\) la edad actual de Paula y \\(C\\) la edad actual de Camilo.</li><li>La edad que Camilo tenía hace \\(2\\) años se expresa como \\(C - 2\\).</li><li>El enunciado dice que la edad de Paula \\((P)\\) es el doble de la edad que Camilo tenía hace \\(2\\) años.</li><li>Traducimos esto a una ecuación: \\(P = 2 \\times (C - 2)\\).</li><li>Por lo tanto, la ecuación correcta es \\(P = 2(C - 2)\\).</li></ol>",
+    "sourceFileName": "image.jpeg",
+    "originalQuestionNumber": "10",
+    "internalId": "q-1756172480358-0.6462894567974974",
+    "id": "q-ai-cat-1756173477087-0-4"
+  },
+  {
+    "text": "Daniel recibirá 1.392 pesos de su tía por cada nota 7 que aparezca en su informe de notas al final del semestre. Durante el siguiente semestre, Daniel gastó tres cuartos del dinero recibido y le sobraron 4.176 pesos, ¿cuántas notas 7 había en su informe?",
+    "options": [
+      {
+        "text": "12"
+      },
+      {
+        "text": "9"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "3"
+      }
+    ],
+    "correct": 0,
+    "explanation": "<ol><li>Sea N el número de notas 7.</li><li>El dinero total recibido es \\(1.392 \\times N\\) pesos.</li><li>Daniel gastó tres cuartos del dinero, por lo que le quedó un cuarto del dinero recibido.</li><li>El dinero restante es \\(\\frac{1}{4} \\times (1.392 \\times N) = 4.176\\) pesos.</li><li>Simplificando, \\(348 \\times N = 4.176\\).</li><li>Despejando N, \\(N = \\frac{4.176}{348}\\).</li><li>Por lo tanto, \\(N = 12\\). Había \\(12\\) notas \\(7\\) en su informe.</li></ol>",
+    "sourceFileName": "quiz_page_image.png",
+    "originalQuestionNumber": "11",
+    "internalId": "q-1756172483001-0.9236524476226156",
+    "id": "q-ai-cat-1756173477087-0-5"
+  },
+  {
+    "text": "El profesor Fabián gastó 15.000 pesos en 32 helados de sabores Chirimoya Alegre o Chocolito para sus alumnos en el último ensayo para la prueba de matemáticas. Si los helados de Chirimoya Alegre cuestan 300 pesos y sabemos que compró 10 Chocolitos, ¿cuál es el precio de cada Chocolito?",
+    "options": [
+      {
+        "text": "800"
+      },
+      {
+        "text": "300"
+      },
+      {
+        "text": "220"
+      },
+      {
+        "text": "840"
+      }
+    ],
+    "correct": 3,
+    "explanation": "<ol><li>Identificamos el gasto total, el número total de helados y los datos de cada tipo de helado.</li><li>Gasto total: $15.000.</li><li>Número total de helados: 32.</li><li>Precio de helado de Chirimoya Alegre: $300.</li><li>Cantidad de helados de Chocolito comprados: 10.</li><li>Calculamos la cantidad de helados de Chirimoya Alegre comprados: \n32 \t helados totales - 10 \tChocolitos = 22  Chirimoya Alegre\n.</li><li>Calculamos el costo total de los helados de Chirimoya Alegre: \n22 \tChirimoya Alegre  300/\tunidad = 6.600\n.</li><li>Calculamos el monto gastado en helados de Chocolito: \n$15.000 (gasto total) - 6.600  (Chirimoya Alegre) = 8.400\n.</li><li>Calculamos el precio de cada helado de Chocolito: \n8.400 / 10 \tChocolitos = 840/\tunidad\n.</li></ol>",
+    "sourceFileName": "quiz_page_1.png",
+    "originalQuestionNumber": "40",
+    "internalId": "q-1756172482519-0.7430108505596504",
+    "id": "q-ai-cat-1756173477087-0-6"
+  },
+  {
+    "text": "Resuelva la ecuación para \n                                            \\(x \\neq 0\\): \n                                            \\[\\frac{x+4}{2x} = 2 + \\frac{1}{3x}\\]",
+    "options": [
+      {
+        "text": "\\(x = \\frac{10}{7}\\)"
+      },
+      {
+        "text": "\\(x = \\frac{9}{7}\\)"
+      },
+      {
+        "text": "\\(x = \\frac{7}{9}\\)"
+      },
+      {
+        "text": "\\(x = \\frac{10}{9}\\)"
+      }
+    ],
+    "correct": 3,
+    "explanation": "<ol><li>La ecuación dada es \n                                            \\[\\frac{x+4}{2x} = 2 + \\frac{1}{3x}\\]</li><li>Para eliminar los denominadores, multiplicamos toda la ecuación por el mínimo común múltiplo de \n                                            \\(2x\\) y \n                                            \\(3x\\), que es \n                                            \\(6x\\): \n                                            \\[6x \\left(\\frac{x+4}{2x}\\right) = 6x \\left(2 + \\frac{1}{3x}\\right)\\]</li><li>Distribuimos y simplificamos: \n                                            \\[3(x+4) = 12x + 2\\]</li><li>Aplicamos la propiedad distributiva en el lado izquierdo: \n                                            \\[3x + 12 = 12x + 2\\]</li><li>Agrupamos los términos con \n                                            \\(x\\) en un lado y las constantes en el otro: \n                                            \\[12 - 2 = 12x - 3x\\]</li><li>Simplificamos ambos lados: \n                                            \\[10 = 9x\\]</li><li>Finalmente, despejamos \n                                            \\(x\\): \n                                            \\[x = \\frac{10}{9}\\]</li></ol>",
+    "sourceFileName": "image-1.png",
+    "originalQuestionNumber": "5",
+    "internalId": "q-1756172687522-0.04267542327222218",
+    "id": "q-ai-cat-1756173477087-1-0"
+  },
+  {
+    "text": "Sea p \ne 0. Si \\(p(q - 3) = p^2 + pr\\), entonces p equivale a:",
+    "options": [
+      {
+        "text": "q + r - 3"
+      },
+      {
+        "text": "q - r - 3"
+      },
+      {
+        "text": "q + r + 3"
+      },
+      {
+        "text": "q - r + 3"
+      }
+    ],
+    "correct": 1,
+    "explanation": "<ol><li>Dada la ecuación p(q - 3) = p^2 + pr.</li><li>Como se especifica que p \ne 0, podemos dividir toda la ecuación por p.</li><li>Dividiendo por p obtenemos: q - 3 = p + r.</li><li>Ahora, despejamos p de la ecuación: p = q - 3 - r.</li><li>Reordenando los términos para que coincida con las opciones, tenemos p = q - r - 3.</li></ol>",
+    "sourceFileName": "image-001.png",
+    "originalQuestionNumber": "15",
+    "internalId": "q-1756172474876-0.45895845347591935",
+    "id": "q-ai-cat-1756173477087-1-1"
+  },
+  {
+    "text": "¿Para qué valor de \n                    \\(a\\)\n                    , la expresión \n                    \\(\\frac{7}{2} - \\frac{4}{a}\\)\n                     es igual al recíproco de \n                    \\(2^{-1}\\)\n                    ?",
+    "options": [
+      {
+        "text": "\n                    \\(0\\)\n                    "
+      },
+      {
+        "text": "\n                    \\(\\frac{1}{3}\\)\n                    "
+      },
+      {
+        "text": "\n                    \\(\\frac{8}{3}\\)\n                    "
+      },
+      {
+        "text": "\n                    \\(1\\)\n                    "
+      }
+    ],
+    "correct": 2,
+    "explanation": "<ol><li>El recíproco de \n                    \\(2^{-1}\\)\n                     es \n                    \\(\\frac{1}{2^{-1}} = 2^1 = 2\\)\n                    .</li><li>Por lo tanto, la ecuación a resolver es \n                    \\(\\frac{7}{2} - \\frac{4}{a} = 2\\)\n                    .</li><li>Restamos \n                    \\(\\frac{7}{2}\\)\n                     de ambos lados: \n                    \\(-\\frac{4}{a} = 2 - \\frac{7}{2}\\)\n                    .</li><li>Calculamos el lado derecho: \n                    \\(-\\frac{4}{a} = \\frac{4}{2} - \\frac{7}{2} = -\\frac{3}{2}\\)\n                    .</li><li>Multiplicamos ambos lados por \n                    \\(-1\\)\n                    : \n                    \\(\\frac{4}{a} = \\frac{3}{2}\\)\n                    .</li><li>Para despejar \n                    \\(a\\)\n                    , podemos multiplicar ambos lados por \n                    \\(2a\\)\n                     (o invertir ambos lados y luego multiplicar por 4): \n                    \\(8 = 3a\\)\n                    .</li><li>Finalmente, dividimos por 3: \n                    \\(a = \\frac{8}{3}\\)\n                    .</li></ol>",
+    "sourceFileName": "image1.png",
+    "originalQuestionNumber": "23",
+    "internalId": "q-1756172480662-0.6658688702601009",
+    "id": "q-ai-cat-1756173477087-1-2"
+  },
+  {
+    "text": "Si \n                                            \\(x > 0\\) y \n                                            \\(x \\neq 1\\), el valor de \n                                            \\(x\\) en la ecuación \n                                            \\[\\frac{1}{x-1} - \\frac{1}{x+1} = \\frac{1}{4}\\] es:",
+    "options": [
+      {
+        "text": "3"
+      },
+      {
+        "text": "0"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "2"
+      }
+    ],
+    "correct": 0,
+    "explanation": "<ol><li>La ecuación dada es \n                                            \\[\\frac{1}{x-1} - \\frac{1}{x+1} = \\frac{1}{4}\\]</li><li>Combinamos las fracciones del lado izquierdo con un denominador común \n                                            \\((x-1)(x+1)\\): \n                                            \\[\\frac{(x+1) - (x-1)}{(x-1)(x+1)} = \\frac{1}{4}\\]</li><li>Simplificamos el numerador: \n                                            \\[\\frac{x+1-x+1}{x^2-1} = \\frac{1}{4}\\]\n                                            \\[\\frac{2}{x^2-1} = \\frac{1}{4}\\]</li><li>Realizamos la multiplicación cruzada: \n                                            \\[2 \\times 4 = 1 \\times (x^2-1)\\]\n                                            \\[8 = x^2-1\\]</li><li>Sumamos 1 a ambos lados para despejar \n                                            \\(x^2\\): \n                                            \\[x^2 = 8+1\\]\n                                            \\[x^2 = 9\\]</li><li>Sacamos la raíz cuadrada en ambos lados: \n                                            \\[x = \\pm\\sqrt{9}\\]\n                                            \\[x = \\pm 3\\]</li><li>Dado que la condición inicial es \n                                            \\(x > 0\\), el valor correcto de \n                                            \\(x\\) es 3.</li></ol>",
+    "sourceFileName": "image-1.png",
+    "originalQuestionNumber": "6",
+    "internalId": "q-1756172687522-0.5535004016560204",
+    "id": "q-ai-cat-1756173477087-1-3"
+  },
+  {
+    "text": "Resuelve: \n\\[\\begin{cases} 2x - 3y = 0 \\\\ 4x + y = 14 \\end{cases}\\]",
+    "options": [
+      {
+        "text": "\\(x = 3\\) e \\(y = 2\\)"
+      },
+      {
+        "text": "\\(x = -3\\) e \\(y = 2\\)"
+      },
+      {
+        "text": "\\(x = 3\\) e \\(y = -2\\)"
+      },
+      {
+        "text": "\\(x = -3\\) e \\(y = -2\\)"
+      }
+    ],
+    "correct": 0,
+    "explanation": "<ol><li>De la primera ecuación, despejamos \\(x\\): \\(2x = 3y \\Rightarrow x = \\frac{3}{2}y\\).</li><li>Sustituimos \\(x\\) en la segunda ecuación: \\(4\\left(\\frac{3}{2}y\\right) + y = 14\\).</li><li>Simplificamos y resolvemos para \\(y\\): \\(6y + y = 14 \\Rightarrow 7y = 14 \\Rightarrow y = 2\\).</li><li>Sustituimos \\(y = 2\\) en la expresión para \\(x\\): \\(x = \\frac{3}{2}(2) \\Rightarrow x = 3\\).</li><li>Por lo tanto, la solución es \\(x = 3\\) e \\(y = 2\\).</li></ol>",
+    "sourceFileName": "quiz_page_1.png",
+    "originalQuestionNumber": "1",
+    "internalId": "q-1756172494532-0.04739109224721372",
+    "id": "q-ai-cat-1756173477087-2-0"
+  },
+  {
+    "text": "Resuelve: \n\\[\\begin{cases} 4x + 3y = 27 \\\\ 6x + 3y - 3 = 0 \\end{cases}\\]",
+    "options": [
+      {
+        "text": "\\(x = 12\\) e \\(y = 25\\)"
+      },
+      {
+        "text": "\\(x = 12\\) e \\(y = -25\\)"
+      },
+      {
+        "text": "\\(x = -12\\) e \\(y = -25\\)"
+      },
+      {
+        "text": "\\(x = -12\\) e \\(y = 25\\)"
+      }
+    ],
+    "correct": 3,
+    "explanation": "<ol><li>Reescribimos el sistema de ecuaciones: \\(\\begin{cases} 4x + 3y = 27 \\\\ 6x + 3y = 3 \\end{cases}\\).</li><li>Restamos la primera ecuación de la segunda: \\((6x + 3y) - (4x + 3y) = 3 - 27\\).</li><li>Simplificamos y resolvemos para \\(x\\): \\(2x = -24 \\Rightarrow x = -12\\).</li><li>Sustituimos \\(x = -12\\) en la primera ecuación: \\(4(-12) + 3y = 27\\).</li><li>Resolvemos para \\(y\\): \\(-48 + 3y = 27 \\Rightarrow 3y = 75 \\Rightarrow y = 25\\).</li><li>Por lo tanto, la solución es \\(x = -12\\) e \\(y = 25\\).</li></ol>",
+    "sourceFileName": "quiz_page_1.png",
+    "originalQuestionNumber": "2",
+    "internalId": "q-1756172494532-0.0981179519808737",
+    "id": "q-ai-cat-1756173477087-2-1"
+  },
+  {
+    "text": "Dado el siguiente sistema: \n\\[\n\\begin{cases}\n-3f + 2p = -16 \\\\\nf - 3p = 17\n\\end{cases}\n\\]\n¿Cuál de los siguientes gráficos podría representar la solución del sistema de ecuaciones?",
+    "options": [
+      {
+        "text": "",
+        "diagram": {
+          "type": "svg",
+          "code": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrow-end\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L9,5 L0,10 z\" fill=\"black\" /></marker><marker id=\"arrow-start\" markerWidth=\"10\" markerHeight=\"10\" refX=\"1\" refY=\"5\" orient=\"auto\"><path d=\"M9,0 L0,5 L9,10 z\" fill=\"black\" /></marker></defs><line x1=\"10\" y1=\"50\" x2=\"90\" y2=\"50\" stroke=\"black\" stroke-width=\"1\" marker-start=\"url(#arrow-start)\" marker-end=\"url(#arrow-end)\" /><foreignObject x=\"80\" y=\"55\" width=\"15\" height=\"15\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:10px; font-family:Arial, sans-serif; color:black;\">P</div></foreignObject><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"90\" stroke=\"black\" stroke-width=\"1\" marker-start=\"url(#arrow-start)\" marker-end=\"url(#arrow-end)\" /><foreignObject x=\"55\" y=\"10\" width=\"15\" height=\"15\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:10px; font-family:Arial, sans-serif; color:black;\">F</div></foreignObject><circle cx=\"65\" cy=\"70\" r=\"3\" fill=\"black\" /></svg>"
+        }
+      },
+      {
+        "text": "",
+        "diagram": {
+          "type": "svg",
+          "code": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrow-end\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L9,5 L0,10 z\" fill=\"black\" /></marker><marker id=\"arrow-start\" markerWidth=\"10\" markerHeight=\"10\" refX=\"1\" refY=\"5\" orient=\"auto\"><path d=\"M9,0 L0,5 L9,10 z\" fill=\"black\" /></marker></defs><line x1=\"10\" y1=\"50\" x2=\"90\" y2=\"50\" stroke=\"black\" stroke-width=\"1\" marker-start=\"url(#arrow-start)\" marker-end=\"url(#arrow-end)\" /><foreignObject x=\"80\" y=\"55\" width=\"15\" height=\"15\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:10px; font-family:Arial, sans-serif; color:black;\">F</div></foreignObject><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"90\" stroke=\"black\" stroke-width=\"1\" marker-start=\"url(#arrow-start)\" marker-end=\"url(#arrow-end)\" /><foreignObject x=\"55\" y=\"10\" width=\"15\" height=\"15\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:10px; font-family:Arial, sans-serif; color:black;\">P</div></foreignObject><circle cx=\"65\" cy=\"30\" r=\"3\" fill=\"black\" /></svg>"
+        }
+      },
+      {
+        "text": "",
+        "diagram": {
+          "type": "svg",
+          "code": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrow-end\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L9,5 L0,10 z\" fill=\"black\" /></marker><marker id=\"arrow-start\" markerWidth=\"10\" markerHeight=\"10\" refX=\"1\" refY=\"5\" orient=\"auto\"><path d=\"M9,0 L0,5 L9,10 z\" fill=\"black\" /></marker></defs><line x1=\"10\" y1=\"50\" x2=\"90\" y2=\"50\" stroke=\"black\" stroke-width=\"1\" marker-start=\"url(#arrow-start)\" marker-end=\"url(#arrow-end)\" /><foreignObject x=\"80\" y=\"55\" width=\"15\" height=\"15\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:10px; font-family:Arial, sans-serif; color:black;\">P</div></foreignObject><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"90\" stroke=\"black\" stroke-width=\"1\" marker-start=\"url(#arrow-start)\" marker-end=\"url(#arrow-end)\" /><foreignObject x=\"55\" y=\"10\" width=\"15\" height=\"15\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:10px; font-family:Arial, sans-serif; color:black;\">F</div></foreignObject><circle cx=\"70\" cy=\"65\" r=\"3\" fill=\"black\" /></svg>"
+        }
+      },
+      {
+        "text": "",
+        "diagram": {
+          "type": "svg",
+          "code": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrow-end\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0 L9,5 L0,10 z\" fill=\"black\" /></marker><marker id=\"arrow-start\" markerWidth=\"10\" markerHeight=\"10\" refX=\"1\" refY=\"5\" orient=\"auto\"><path d=\"M9,0 L0,5 L9,10 z\" fill=\"black\" /></marker></defs><line x1=\"10\" y1=\"50\" x2=\"90\" y2=\"50\" stroke=\"black\" stroke-width=\"1\" marker-start=\"url(#arrow-start)\" marker-end=\"url(#arrow-end)\" /><foreignObject x=\"80\" y=\"55\" width=\"15\" height=\"15\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:10px; font-family:Arial, sans-serif; color:black;\">F</div></foreignObject><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"90\" stroke=\"black\" stroke-width=\"1\" marker-start=\"url(#arrow-start)\" marker-end=\"url(#arrow-end)\" /><foreignObject x=\"55\" y=\"10\" width=\"15\" height=\"15\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size:10px; font-family:Arial, sans-serif; color:black;\">P</div></foreignObject><circle cx=\"65\" cy=\"70\" r=\"3\" fill=\"black\" /></svg>"
+        }
+      }
+    ],
+    "correct": 3,
+    "explanation": "<ol><li>Para encontrar la solución del sistema de ecuaciones, usaremos el método de sustitución o eliminación. Multiplicamos la segunda ecuación por 3: \n\\[3(f - 3p) = 3(17) \\implies 3f - 9p = 51\n\\]\n</li><li>Ahora, sumamos esta nueva ecuación a la primera ecuación del sistema: \n\\[(-3f + 2p) + (3f - 9p) = -16 + 51\n\\]\n\\[-7p = 35\n\\]\nDespejando \\(p\\): \n\\[p = \\frac{35}{-7} \\implies p = -5\n\\]\n</li><li>Sustituimos el valor de \\(p = -5\\) en la segunda ecuación original: \n\\[f - 3(-5) = 17\n\\]\n\\[f + 15 = 17\n\\]\nDespejando \\(f\\): \n\\[f = 17 - 15 \\implies f = 2\n\\]\n</li><li>La solución del sistema es \\((f, p) = (2, -5)\\).</li><li>Ahora, analizamos los gráficos. La mayoría de los gráficos tienen el eje horizontal etiquetado como \\(F\\) o \\(P\\), y el vertical de manera similar. En las opciones B y D, el eje horizontal es \\(F\\) y el eje vertical es \\(P\\), por lo que un punto se representaría como \\((F, P)\\). En las opciones A y C, el eje horizontal es \\(P\\) y el eje vertical es \\(F\\), por lo que un punto se representaría como \\((P, F)\\).</li><li>Buscamos un gráfico donde el punto corresponda a \\((F, P) = (2, -5)\\) o \\((P, F) = (-5, 2)\\).</li><li><ul>\n  <li>Opción A: Ejes \\((P, F)\\). El punto está en el cuarto cuadrante (\\(P > 0, F < 0\\)). Nuestra solución \\((P, F) = (-5, 2)\\) está en el segundo cuadrante. Incorrecta.</li>\n  <li>Opción B: Ejes \\((F, P)\\). El punto está en el primer cuadrante (\\(F > 0, P > 0\\)). Nuestra solución \\((F, P) = (2, -5)\\) está en el cuarto cuadrante. Incorrecta.</li>\n  <li>Opción C: Ejes \\((P, F)\\). El punto está en el cuarto cuadrante (\\(P > 0, F < 0\\)). Nuestra solución \\((P, F) = (-5, 2)\\) está en el segundo cuadrante. Incorrecta.</li>\n  <li>Opción D: Ejes \\((F, P)\\). El punto está en el cuarto cuadrante (\\(F > 0, P < 0\\)). Nuestra solución \\((F, P) = (2, -5)\\) coincide con este cuadrante y la posición general del punto. Correcta.</li>\n</ul></li></ol>",
+    "sourceFileName": "quiz_page_1.png",
+    "originalQuestionNumber": "17",
+    "internalId": "q-1756172513303-0.2584583045979967",
+    "id": "q-ai-cat-1756173477087-2-2"
+  },
+  {
+    "text": "El gráfico adjunto muestra la solución de un sistema de ecuaciones. En base a la información expuesta, ¿cuál de los siguientes sistemas de ecuaciones podría tener esta solución gráfica?",
+    "options": [
+      {
+        "text": "\n\\begin{cases} -5x - 3y = 0 \\\\ 5x - 3y = 8 \\end{cases}\n"
+      },
+      {
+        "text": "\n\\begin{cases} 7x + 3y = -44 \\\\ 5x - 2y = -34 \\end{cases}\n"
+      },
+      {
+        "text": "\n\\begin{cases} -4x + 7y = -1 \\\\ 3x - 2y = -9 \\end{cases}\n"
+      },
+      {
+        "text": "\n\\begin{cases} 2x - 3y = -1 \\\\ x - y = 2 \\end{cases}\n"
+      }
+    ],
+    "correct": 2,
+    "explanation": "<ol><li>El gráfico muestra que el punto de intersección de las dos líneas (la solución del sistema) es \n\\((x, y) = (-5, -3)\\). Esto significa que \n\\(x = -5\\) y \n\\(y = -3\\).</li><li>Debemos sustituir estos valores en cada sistema de ecuaciones para ver cuál satisface ambas ecuaciones.</li><li>**Opción A:**\n    <ul><li>\n\\(-5(-5) - 3(-3) = 25 + 9 = 34 \\neq 0\\). La primera ecuación no se cumple.</li></ul></li><li>**Opción B:**\n    <ul><li>\n\\(7(-5) + 3(-3) = -35 - 9 = -44\\). La primera ecuación se cumple.</li><li>\n\\(5(-5) - 2(-3) = -25 + 6 = -19 \\neq -34\\). La segunda ecuación no se cumple.</li></ul></li><li>**Opción C:**\n    <ul><li>\n\\(-4(-5) + 7(-3) = 20 - 21 = -1\\). La primera ecuación se cumple.</li><li>\n\\(3(-5) - 2(-3) = -15 + 6 = -9\\). La segunda ecuación se cumple.</li></ul>    Ambas ecuaciones se cumplen para \n\\(x = -5\\) y \n\\(y = -3\\).</li><li>**Opción D:**\n    <ul><li>\n\\(2(-5) - 3(-3) = -10 + 9 = -1\\). La primera ecuación se cumple.</li><li>\n\\(-5 - (-3) = -5 + 3 = -2 \\neq 2\\). La segunda ecuación no se cumple.</li></ul></li><li>Por lo tanto, el sistema de ecuaciones de la opción C es el que tiene la solución gráfica mostrada.</li></ol>",
+    "sourceFileName": "quiz_page_1.png",
+    "diagram": {
+      "type": "svg",
+      "code": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <marker id=\"arrowhead_black\" markerWidth=\"10\" markerHeight=\"7\" refX=\"0\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0, 10 3.5, 0 7\" fill=\"black\" /></marker>\n  </defs>\n  <line x1=\"100\" y1=\"10\" x2=\"99.8734130859375\" y2=\"180.0546875\" stroke=\"black\" stroke-width=\"2\" marker-end=\"url(#arrowhead_black)\" marker-start=\"url(#arrowhead)\" />\n  <line x1=\"10\" y1=\"100\" x2=\"179.7761993408203\" y2=\"100.75952911376953\" stroke=\"black\" stroke-width=\"2\" marker-end=\"url(#arrowhead_black)\" marker-start=\"url(#arrowhead)\" />\n  <foreignObject x=\"180\" y=\"105\" width=\"20\" height=\"15\">\n    <div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size: 10px; font-family: Arial, sans-serif; color: black; height: 100%; display: flex; align-items: center; justify-content: center;\">x</div>\n  </foreignObject>\n  <foreignObject x=\"105\" y=\"0\" width=\"20\" height=\"15\">\n    <div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size: 10px; font-family: Arial, sans-serif; color: black; height: 100%; display: flex; align-items: center; justify-content: center;\">y</div>\n  </foreignObject>\n  <ellipse cx=\"50\" cy=\"130\" fill=\"black\" rx=\"3\" ry=\"3\" />\n  <line x1=\"50\" y1=\"130\" x2=\"50\" y2=\"100\" stroke=\"black\" stroke-dasharray=\"3,3\" />\n  <line x1=\"50\" y1=\"130\" x2=\"100\" y2=\"130\" stroke=\"black\" stroke-dasharray=\"3,3\" />\n  <foreignObject x=\"40\" y=\"80\" width=\"20\" height=\"20\">\n    <div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size: 10px; font-family: Arial, sans-serif; color: black; height: 100%; display: flex; align-items: center; justify-content: center;\">-5</div>\n  </foreignObject>\n  <foreignObject x=\"105\" y=\"120\" width=\"20\" height=\"20\">\n    <div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-size: 10px; font-family: Arial, sans-serif; color: black; height: 100%; display: flex; align-items: center; justify-content: center;\">-3</div>\n  </foreignObject>\n  <line x1=\"100.1772232055664\" y1=\"106.22816467285156\" x2=\"100.1772232055664\" y2=\"16.603368759155273\" stroke=\"black\" stroke-width=\"2\" marker-end=\"url(#arrowhead_black)\" marker-start=\"url(#arrowhead)\" />\n  <line x1=\"179.7761993408203\" y1=\"101.06334686279297\" x2=\"8.121929168701172\" y2=\"99.24046325683594\" stroke=\"black\" stroke-width=\"2\" marker-end=\"url(#arrowhead_black)\" marker-start=\"url(#arrowhead)\" />\n</svg>"
+    },
+    "originalQuestionNumber": "22",
+    "internalId": "q-1756172482691-0.7904032324957452",
+    "id": "q-ai-cat-1756173477087-2-3"
+  },
+  {
+    "text": "Resuelve: \n\\[\\begin{cases} 5x - 4y = 2 \\\\ 2x + 3y = \\frac{17}{4} \\end{cases}\\]",
+    "options": [
+      {
+        "text": "\\(x = 1\\) e \\(y = \\frac{4}{3}\\)"
+      },
+      {
+        "text": "\\(x = 1\\) e \\(y = 2\\)"
+      },
+      {
+        "text": "\\(x = \\frac{3}{4}\\) e \\(y = 1\\)"
+      },
+      {
+        "text": "\\(x = 1\\) e \\(y = \\frac{3}{4}\\)"
+      }
+    ],
+    "correct": 3,
+    "explanation": "<ol><li>Multiplicamos la segunda ecuación por 4 para eliminar la fracción: \\(4(2x + 3y) = 4\\left(\\frac{17}{4}\\right) \\Rightarrow 8x + 12y = 17\\).</li><li>Ahora tenemos el sistema: \\(\\begin{cases} 5x - 4y = 2 \\\\ 8x + 12y = 17 \\end{cases}\\).</li><li>Multiplicamos la primera ecuación por 3: \\(3(5x - 4y) = 3(2) \\Rightarrow 15x - 12y = 6\\).</li><li>Sumamos esta nueva ecuación a la segunda ecuación del sistema modificado: \\((15x - 12y) + (8x + 12y) = 6 + 17\\).</li><li>Simplificamos y resolvemos para \\(x\\): \\(23x = 23 \\Rightarrow x = 1\\).</li><li>Sustituimos \\(x = 1\\) en la primera ecuación original: \\(5(1) - 4y = 2\\).</li><li>Resolvemos para \\(y\\): \\(5 - 4y = 2 \\Rightarrow -4y = -3 \\Rightarrow y = \\frac{3}{4}\\).</li><li>Por lo tanto, la solución es \\(x = 1\\) e \\(y = \\frac{3}{4}\\).</li></ol>",
+    "sourceFileName": "quiz_page_1.png",
+    "originalQuestionNumber": "3",
+    "internalId": "q-1756172494532-0.3842458859254285",
+    "id": "q-ai-cat-1756173477087-2-4"
+  },
+  {
+    "text": "En el sistema \n\\[\\begin{cases}x - y = 8\\alpha + 3\\beta \\\\ x + y = 8\\alpha - 3\\beta\\end{cases}\\]\nlos valores de \\(x\\) e \\(y\\) son:",
+    "options": [
+      {
+        "text": "\\(x = \\alpha\\) e \\(y = \\beta\\)"
+      },
+      {
+        "text": "\\(x = \\alpha + \\beta\\) e \\(y = \\alpha - \\beta\\)"
+      },
+      {
+        "text": "\\(x = 8\\alpha\\) e \\(y = 3\\beta\\)"
+      },
+      {
+        "text": "\\(x = 8\\alpha\\) e \\(y = -3\\beta\\)"
+      }
+    ],
+    "correct": 3,
+    "explanation": "<ol><li>Sumamos ambas ecuaciones del sistema: \\((x - y) + (x + y) = (8\\alpha + 3\\beta) + (8\\alpha - 3\\beta)\\).</li><li>Esto simplifica a \\(2x = 16\\alpha\\).</li><li>Dividiendo por 2, obtenemos \\(x = 8\\alpha\\).</li><li>Sustituimos el valor de \\(x\\) en la segunda ecuación: \\(8\\alpha + y = 8\\alpha - 3\\beta\\).</li><li>Restando \\(8\\alpha\\) de ambos lados, obtenemos \\(y = -3\\beta\\).</li><li>Por lo tanto, los valores son \\(x = 8\\alpha\\) e \\(y = -3\\beta\\).</li></ol>",
+    "sourceFileName": "image.png",
+    "originalQuestionNumber": "29",
+    "internalId": "q-1756172479273-0.9091808651773469",
+    "id": "q-ai-cat-1756173477087-2-5"
+  },
+  {
+    "text": "Las edades de Fiona y Mauricio están en la razón 3 es a 4. En tres años más estarán en la relación 4 es a 5. Las edades actuales respectivamente son:",
+    "options": [
+      {
+        "text": "12 y 7"
+      },
+      {
+        "text": "3 y 9"
+      },
+      {
+        "text": "12 y 3"
+      },
+      {
+        "text": "9 y 12"
+      }
+    ],
+    "correct": 3,
+    "explanation": "<ol><li>Sean las edades actuales de Fiona y Mauricio, \n                                            \\(F\\) y \\(M\\) respectivamente.</li><li>La primera condición establece que sus edades están en la razón 3 es a 4: \n                                            \\[\\frac{F}{M} = \\frac{3}{4} \\implies 4F = 3M \\quad (1)\\]</li><li>La segunda condición indica que en tres años más, sus edades \n                                            (\\(F+3\\)) y (\\(M+3\\)) estarán en la relación 4 es a 5: \n                                            \\[\\frac{F+3}{M+3} = \\frac{4}{5} \\implies 5(F+3) = 4(M+3)\\]\n                                            \\[5F + 15 = 4M + 12 \\implies 5F + 3 = 4M \\quad (2)\\]</li><li>De la ecuación (1), podemos expresar \n                                            \\(M\\) en términos de \n                                            \\(F\\): \n                                            \\[M = \\frac{4F}{3}\\]</li><li>Sustituimos \n                                            \\(M\\) en la ecuación (2): \n                                            \\[5F + 3 = 4\\left(\\frac{4F}{3}\\right)\\]\n                                            \\[5F + 3 = \\frac{16F}{3}\\]</li><li>Multiplicamos toda la ecuación por 3 para eliminar el denominador: \n                                            \\[15F + 9 = 16F\\]</li><li>Restamos \n                                            \\(15F\\) de ambos lados: \n                                            \\[9 = 16F - 15F \\implies F = 9\\]</li><li>Ahora, sustituimos el valor de \n                                            \\(F\\) en la expresión para \n                                            \\(M\\): \n                                            \\[M = \\frac{4 \\times 9}{3} = \\frac{36}{3} = 12\\]</li><li>Así, las edades actuales son 9 años para Fiona y 12 años para Mauricio.</li></ol>",
+    "sourceFileName": "image-1.png",
+    "originalQuestionNumber": "4",
+    "internalId": "q-1756172687522-0.6584648954402222",
+    "id": "q-ai-cat-1756173477087-3-0"
+  },
+  {
+    "text": "Un tercio de la suma de dos números es 30 y un quinto de su diferencia es 20. El doble del menor es:",
+    "options": [
+      {
+        "text": "5"
+      },
+      {
+        "text": "10"
+      },
+      {
+        "text": "-5"
+      },
+      {
+        "text": "-10"
+      }
+    ],
+    "correct": 3,
+    "explanation": "<ol><li>Sean los dos números \n                                            \\(a\\) y \n                                            \\(b\\).</li><li>La primera condición es que un tercio de la suma de los dos números es 30: \n                                            \\[\\frac{a+b}{3} = 30 \\implies a+b = 90 \\quad (1)\\]</li><li>La segunda condición es que un quinto de su diferencia es 20: \n                                            \\[\\frac{a-b}{5} = 20 \\implies a-b = 100 \\quad (2)\\]</li><li>Ahora tenemos un sistema de dos ecuaciones lineales. Sumamos la ecuación (1) y la ecuación (2): \n                                            \\[(a+b) + (a-b) = 90 + 100\\]\n                                            \\[2a = 190\\]</li><li>Dividimos por 2 para encontrar el valor de \n                                            \\(a\\): \n                                            \\[a = \\frac{190}{2} = 95\\]</li><li>Sustituimos el valor de \n                                            \\(a\\) en la ecuación (1) para encontrar \n                                            \\(b\\): \n                                            \\[95 + b = 90\\]\n                                            \\[b = 90 - 95\\]\n                                            \\[b = -5\\]</li><li>Los dos números son 95 y -5. El menor de ellos es -5.</li><li>Se nos pide el doble del menor número: \n                                            \\[2 \\times (-5) = -10\\]</li></ol>",
+    "sourceFileName": "image-1.png",
+    "originalQuestionNumber": "7",
+    "internalId": "q-1756172687522-0.1588880205990868",
+    "id": "q-ai-cat-1756173477087-3-1"
+  },
+  {
+    "text": "A una fiesta de graduación asistieron 45 personas, entre hombres y mujeres exclusivamente. Si por cada 4 mujeres había 5 hombres, entonces; ¿cuántos hombres en total asistieron a la fiesta?",
+    "options": [
+      {
+        "text": "25"
+      },
+      {
+        "text": "23"
+      },
+      {
+        "text": "20"
+      },
+      {
+        "text": "18"
+      }
+    ],
+    "correct": 0,
+    "explanation": "<ol><li>Sea \\(H\\) el número de hombres y \\(M\\) el número de mujeres.</li><li>Sabemos que el total de personas es \\(H + M = 45\\).</li><li>La relación es que por cada \\(4\\) mujeres había \\(5\\) hombres, lo que se puede escribir como \\(\\frac{H}{M} = \\frac{5}{4}\\) o \\(H = \\frac{5}{4}M\\).</li><li>Sustituimos \\(H\\) en la ecuación del total de personas: \\(\\frac{5}{4}M + M = 45\\).</li><li>Combinamos los términos de \\(M\\): \\(\\frac{5}{4}M + \\frac{4}{4}M = 45 \\implies \\frac{9}{4}M = 45\\).</li><li>Despejamos \\(M\\): \\(M = 45 \\times \\frac{4}{9} = 5 \\times 4 = 20\\).</li><li>Ahora, para encontrar el número de hombres, sustituimos \\(M\\) en la relación \\(H = \\frac{5}{4}M\\): \\(H = \\frac{5}{4} \\times 20 = 5 \\times 5 = 25\\).</li><li>Por lo tanto, asistieron \\(25\\) hombres a la fiesta.</li></ol>",
+    "sourceFileName": "quiz_page_image.png",
+    "originalQuestionNumber": "13",
+    "internalId": "q-1756172483001-0.5180246863676907",
+    "id": "q-ai-cat-1756173477087-3-2"
+  },
+  {
+    "text": "Un feriante que vende frutas por kilos le cobra a Jimena \n                    \\(17.000\\)\n                     por 3 kilos de chirimoya y 4 kilos de mango. Posteriormente, el mismo feriante le cobra a Carol \n                    \\(9.800\\)\n                     por 2 kilos de chirimoya y 2 kilos de mango. Si el feriante mantuvo los precios de ambas frutas para ambas clientas, ¿cuál de las siguientes ecuaciones permite determinar el valor en pesos por kilo de chirimoya, si se denomina \n                    \\(C\\)\n                     al precio en pesos por kilo de chirimoya?",
+    "options": [
+      {
+        "text": "\n                    \\(3C + (19.600 - 4C) = -17.000\\)\n                    "
+      },
+      {
+        "text": "\n                    \\(3C + 4(4.900 - C) = 17.000\\)\n                    "
+      },
+      {
+        "text": "\n                    \\(4C + 4M - 3C - 4M = 2.300\\)\n                    "
+      },
+      {
+        "text": "\n                    \\(17.600 - 3C = 19.600 + 4C\\)\n                    "
+      }
+    ],
+    "correct": 1,
+    "explanation": "<ol><li>Definamos las variables:\n                        <ul><li>\n                    \\(C\\)\n                    : Precio por kilo de chirimoya (en pesos).</li><li>\n                    \\(M\\)\n                    : Precio por kilo de mango (en pesos).</li></ul></li><li>Establecemos las ecuaciones a partir de la información dada:\n                        <ul><li>Para Jimena: \n                    \\(3C + 4M = 17.000\\)\n                     (Ecuación 1)</li><li>Para Carol: \n                    \\(2C + 2M = 9.800\\)\n                     (Ecuación 2)</li></ul></li><li>El objetivo es encontrar una ecuación que determine el valor de \n                    \\(C\\)\n                    . Para ello, necesitamos eliminar \n                    \\(M\\)\n                    .</li><li>Despejamos \n                    \\(M\\)\n                     de la Ecuación 2:\n                        \n                    \\[2M = 9.800 - 2C\\]\n                        \n                    \\[M = \\frac{9.800 - 2C}{2}\\]\n                        \n                    \\[M = 4.900 - C\\]\n                    </li><li>Sustituimos la expresión para \n                    \\(M\\)\n                     en la Ecuación 1:\n                        \n                    \\[3C + 4(4.900 - C) = 17.000\\]\n                    </li><li>Esta ecuación es una de las opciones dadas, la opción B.</li></ol>",
+    "sourceFileName": "image1.png",
+    "originalQuestionNumber": "24",
+    "internalId": "q-1756172480662-0.2924071116052701",
+    "id": "q-ai-cat-1756173477087-3-3"
+  },
+  {
+    "text": "Suponga que el Banco Central de Chile posee un instrumento para poder controlar los flujos monetarios, el cual depende de la inflación (que denotamos por <SPAN CLASS=\"math-inline\">$\\pi$</SPAN>) y de la tasa de interés (que denotamos por <SPAN CLASS=\"math-inline\">$r$</SPAN>), donde la dependencia está dada por: <SPAN CLASS=\"math-block\">$3\\pi - r = 25$</SPAN> Además, el Gobierno posee otro instrumento con las mismas variables, pero la dependencia esta vez está dada por: <SPAN CLASS=\"math-block\">$-2\\pi + 4r = 10$</SPAN> ¿Para qué valores de inflación y tasa de interés, el Banco Central y el Gobierno estarán satisfaciendo simultáneamente sus instrumentos?",
+    "options": [
+      {
+        "text": "<SPAN CLASS=\"math-inline\">$\\pi = 1$</SPAN> y <SPAN CLASS=\"math-inline\">$r = 7$</SPAN>"
+      },
+      {
+        "text": "<SPAN CLASS=\"math-inline\">$\\pi = -11$</SPAN> y <SPAN CLASS=\"math-inline\">$r = 8$</SPAN>"
+      },
+      {
+        "text": "<SPAN CLASS=\"math-inline\">$\\pi = 12$</SPAN> y <SPAN CLASS=\"math-inline\">$r = 7$</SPAN>"
+      },
+      {
+        "text": "<SPAN CLASS=\"math-inline\">$\\pi = 11$</SPAN> y <SPAN CLASS=\"math-inline\">$r = 8$</SPAN>"
+      }
+    ],
+    "correct": 3,
+    "explanation": "<ol><li>Identificar el sistema de ecuaciones: Tenemos dos ecuaciones con dos variables (<SPAN CLASS=\"math-inline\">$\\pi$</SPAN> y <SPAN CLASS=\"math-inline\">$r$</SPAN>):<br>a) <SPAN CLASS=\"math-inline\">$3\\pi - r = 25$</SPAN><br>b) <SPAN CLASS=\"math-inline\">$-2\\pi + 4r = 10$</SPAN></li><li>Resolver por sustitución (o eliminación): De la ecuación (a), despejamos <SPAN CLASS=\"math-inline\">$r$</SPAN>: <SPAN CLASS=\"math-inline\">$r = 3\\pi - 25$</SPAN>.</li><li>Sustituir <SPAN CLASS=\"math-inline\">$r$</SPAN> en la ecuación (b): Sustituimos la expresión para <SPAN CLASS=\"math-inline\">$r$</SPAN> en la ecuación (b): <SPAN CLASS=\"math-inline\">$-2\\pi + 4(3\\pi - 25) = 10$</SPAN>.</li><li>Simplificar y resolver para <SPAN CLASS=\"math-inline\">$\\pi$</SPAN>: <SPAN CLASS=\"math-inline\">$-2\\pi + 12\\pi - 100 = 10$</SPAN>. Esto se simplifica a <SPAN CLASS=\"math-inline\">$10\\pi = 110$</SPAN>, por lo tanto, <SPAN CLASS=\"math-inline\">$\\pi = 11$</SPAN>.</li><li>Sustituir <SPAN CLASS=\"math-inline\">$\\pi$</SPAN> para encontrar <SPAN CLASS=\"math-inline\">$r$</SPAN>: Sustituimos <SPAN CLASS=\"math-inline\">$\\pi = 11$</SPAN> en la ecuación <SPAN CLASS=\"math-inline\">$r = 3\\pi - 25$</SPAN>: <SPAN CLASS=\"math-inline\">$r = 3(11) - 25 = 33 - 25 = 8$</SPAN>.</li><li>Conclusión: Los valores que satisfacen simultáneamente ambos instrumentos son <SPAN CLASS=\"math-inline\">$\\pi = 11$</SPAN> y <SPAN CLASS=\"math-inline\">$r = 8$</SPAN>.</li></ol>",
+    "sourceFileName": "quiz_page_17.png",
+    "originalQuestionNumber": "38",
+    "internalId": "q-1756172487934-0.13060168556663276",
+    "id": "q-ai-cat-1756173477087-3-4"
+  },
+  {
+    "text": "En un refugio de mascotas abandonadas hay \\(40\\) animales, entre perros y gallinas. ¿Cuántas hay de cada especie si en total reúnen \\(120\\) patas?",
+    "options": [
+      {
+        "text": "20 perros y 20 gallinas"
+      },
+      {
+        "text": "15 perros y 25 gallinas"
+      },
+      {
+        "text": "30 perros y 10 gallinas"
+      },
+      {
+        "text": "10 perros y 30 gallinas"
+      }
+    ],
+    "correct": 0,
+    "explanation": "<ol><li>Definimos las variables: sea \\(P\\) el número de perros y \\(G\\) el número de gallinas.</li><li>Establecemos el sistema de ecuaciones:<ul><li>\\(P + G = 40\\) (total de animales)</li><li>\\(4P + 2G = 120\\) (total de patas, considerando que los perros tienen \\(4\\) patas y las gallinas \\(2\\))</li></ul></li><li>De la primera ecuación, despejamos \\(G\\): \\(G = 40 - P\\).</li><li>Sustituimos esta expresión en la segunda ecuación: \\(4P + 2(40 - P) = 120\\).</li><li>Resolvemos la ecuación resultante: \\(4P + 80 - 2P = 120 \\Rightarrow 2P = 120 - 80 \\Rightarrow 2P = 40 \\Rightarrow P = 20\\).</li><li>Sustituimos el valor de \\(P\\) en la expresión de \\(G\\): \\(G = 40 - 20 = 20\\).</li><li>Por lo tanto, hay \\(20\\) perros y \\(20\\) gallinas.",
+    "sourceFileName": "Preuniversitario_Gauss_Page_15.png",
+    "originalQuestionNumber": "33",
+    "internalId": "q-1756172490122-0.2549976639903698",
+    "id": "q-ai-cat-1756173477087-3-5"
+  },
+  {
+    "text": "25. La fábrica de sábanas “Morfeo Ltda.” hila 2 tipos de sábanas, según las cantidades de algodón y poliéster que utiliza en cada una de ellas. La tabla adjunta detalla la cantidad de cada insumo que utiliza para fabricarlas. Si en un día la fábrica cuenta con 92,4 kilos de algodón y 58,8 kilos de poliéster, ¿cuántas sábanas modelo Warm puede fabricar en el día, si es que se ocupa todo el algodón y el poliéster disponible, en ambos modelos de sábanas?\n\n/(\\begin{array}{|l|l|l|}\n\\hline\n\\text{Sábana tamaño King (insumos por unidad)} & \\text{Modelo Warm} & \\text{Modelo Z total} \\\\\n\\hline\n\\text{Algodón} & 1.300 \\text{ gramos} & 1.900 \\text{ gramos} \\\\\n\\hline\n\\text{Poliéster} & 1.300 \\text{ gramos} & 500 \\text{ gramos} \\\\\n\\hline\n\\end{array} /)",
+    "options": [
+      {
+        "text": "24"
+      },
+      {
+        "text": "71"
+      },
+      {
+        "text": "35"
+      },
+      {
+        "text": "36"
+      }
+    ],
+    "correct": 3,
+    "explanation": "<ol><li>Primero, convertimos las cantidades totales de algodón y poliéster de kilogramos a gramos:<ul><li>Algodón disponible: \\(92,4 \\, \\text{kg} = 92.4 \\times 1000 \\, \\text{g} = 92400 \\, \\text{g}\\)</li><li>Poliéster disponible: \\(58,8 \\, \\text{kg} = 58.8 \\times 1000 \\, \\text{g} = 58800 \\, \\text{g}\\)</ul></li><li>Definimos las variables:<ul><li>Sea \\(W\\) el número de sábanas modelo Warm.</li><li>Sea \\(Z\\) el número de sábanas modelo Z total.</li></ul></li><li>Planteamos el sistema de ecuaciones con base en el consumo de insumos:<ul><li>Para el algodón: \\(1300W + 1900Z = 92400\\) (Ecuación 1)</li><li>Para el poliéster: \\(1300W + 500Z = 58800\\) (Ecuación 2)</li></ul></li><li>Restamos la Ecuación 2 de la Ecuación 1 para eliminar \\(W\\):<br>\\((1300W + 1900Z) - (1300W + 500Z) = 92400 - 58800\\)<br>\\(1400Z = 33600\\)<br>\\(Z = \\frac{33600}{1400}\\)<br>\\(Z = 24\\)</li><li>Sustituimos el valor de \\(Z\\) en la Ecuación 2 para encontrar \\(W\\):<br>\\(1300W + 500(24) = 58800\\)<br>\\(1300W + 12000 = 58800\\)<br>\\(1300W = 58800 - 12000\\)<br>\\(1300W = 46800\\)<br>\\(W = \\frac{46800}{1300}\\)<br>\\(W = 36\\)</li><li>La fábrica puede fabricar 36 sábanas modelo Warm.</li></ol>",
+    "sourceFileName": "image.png",
+    "originalQuestionNumber": "25",
+    "internalId": "q-1756172480529-0.6964910572407165",
+    "id": "q-ai-cat-1756173477087-3-6"
+  },
+  {
+    "text": "Maura fue la encargada de llevar los registros de compra y venta de un artículo idéntico, los meses de mayo y junio. Sin embargo, el dispositivo en el que hacía los registros se descompuso. Ante esto, Maura decidió hacer una tabla resumen con las cantidades que se comercializaron los meses de mayo y junio. El único registro que logró recolectar fueron las ventas del mes de mayo, indicando que se vendieron \\(300\\) unidades en mayo. Maura hace inventario de las unidades que quedan y cuenta \\(250\\) unidades del artículo. Pese a extraviar los registros, Maura recuerda con certeza que lo vendido en mayo eran las \\(\\frac{3}{4}\\) partes de lo comprado en el mismo mes. Además, recuerda que lo vendido en junio era exactamente la mitad de lo comprado ese mes. Si las estimaciones de Maura son correctas, ¿cuántos artículos se vendieron en junio?",
+    "options": [
+      {
+        "text": "100"
+      },
+      {
+        "text": "50"
+      },
+      {
+        "text": "400"
+      },
+      {
+        "text": "150"
+      }
+    ],
+    "correct": 3,
+    "explanation": "<ol><li>Primero, calculamos las unidades compradas en mayo. Sabemos que se vendieron \\(300\\) unidades en mayo y que esto representa \\(\\frac{3}{4}\\) de lo comprado. Sea \\(C_M\\) las unidades compradas en mayo: \\(300 = \\frac{3}{4} C_M\\). Despejando \\(C_M\\), obtenemos \\(C_M = \\frac{300 \\times 4}{3} = 400\\) unidades.</li><li>Calculamos el inventario restante al final de mayo. Se compraron \\(400\\) y se vendieron \\(300\\), por lo tanto, \\(400 - 300 = 100\\) unidades quedaron del mes de mayo.</li><li>Ahora, consideramos el mes de junio. Sea \\(C_J\\) las unidades compradas en junio y \\(V_J\\) las unidades vendidas en junio. Maura recuerda que \\(V_J = \\frac{1}{2} C_J\\).</li><li>El inventario total final es de \\(250\\) unidades. Este inventario consiste en las unidades restantes de mayo más las unidades compradas en junio menos las unidades vendidas en junio. Es decir, \\(250 = 100 + C_J - V_J\\).</li><li>Sustituimos \\(V_J\\) en la ecuación: \\(250 = 100 + C_J - \\frac{1}{2} C_J\\).</li><li>Simplificamos la ecuación: \\(250 = 100 + \\frac{1}{2} C_J\\).</li><li>Restamos \\(100\\) de ambos lados: \\(150 = \\frac{1}{2} C_J\\).</li><li>Multiplicamos por \\(2\\) para encontrar \\(C_J\\): \\(C_J = 150 \\times 2 = 300\\) unidades compradas en junio.</li><li>Finalmente, la pregunta es cuántos artículos se vendieron en junio. Usamos la relación \\(V_J = \\frac{1}{2} C_J\\): \\(V_J = \\frac{1}{2} \\times 300 = 150\\) unidades.</li></ol>",
+    "sourceFileName": "page_1.png",
+    "originalQuestionNumber": "36",
+    "internalId": "q-1756172479212-0.7290378393517665",
+    "id": "q-ai-cat-1756173477087-3-7"
+  }
+];
+        const categories = [
+  {
+    "id": "ai-cat-1756173477087-0",
+    "title": "Fundamentos de Ecuaciones Lineales",
+    "description": "<p>Esta sección se centra en la resolución de ecuaciones lineales de una sola variable. Una <strong>ecuación lineal</strong> es aquella que puede ser escrita en la forma \\(ax + b = 0\\), donde \\(a\\) y \\(b\\) son constantes y \\(a \\neq 0\\). </p><p>Para resolverlas, el objetivo es <strong>despejar la variable</strong> aplicando operaciones inversas. Recuerda que cualquier operación realizada en un lado de la ecuación debe repetirse en el otro para mantener la igualdad.</p><strong>Fórmulas clave y propiedades:</strong><ul><li>Suma/Resta: \\(x + k = y \\implies x = y - k\\)</li><li>Multiplicación/División: \\(kx = y \\implies x = \\frac{y}{k}\\) (si \\(k \\neq 0\\))</li><li>Las ecuaciones con fracciones pueden simplificarse multiplicando todos los términos por el <strong>mínimo común múltiplo</strong> de los denominadores.</li></ul><p>Practica la traducción de problemas verbales sencillos a una expresión algebraica.</p>",
+    "summaryKey": "ai-cat-1756173477087-0",
+    "problem_ids": [
+      "q-ai-cat-1756173477087-0-0",
+      "q-ai-cat-1756173477087-0-1",
+      "q-ai-cat-1756173477087-0-2",
+      "q-ai-cat-1756173477087-0-3",
+      "q-ai-cat-1756173477087-0-4",
+      "q-ai-cat-1756173477087-0-5",
+      "q-ai-cat-1756173477087-0-6"
+    ]
+  },
+  {
+    "id": "ai-cat-1756173477087-1",
+    "title": "Ecuaciones Fraccionarias y Manipulación Algebraica",
+    "description": "<p>En esta categoría, abordaremos ecuaciones que requieren una mayor manipulación algebraica, incluyendo aquellas donde la variable aparece en el denominador. Es fundamental identificar y <strong>manejar restricciones</strong>, como que los denominadores no pueden ser cero.</p><p>Para resolver <strong>ecuaciones fraccionarias</strong>, a menudo es útil:</p><ol><li>Encontrar un <strong>denominador común</strong>.</li><li>Multiplicar toda la ecuación por el denominador común para eliminar las fracciones.</li><li>Resolver la ecuación resultante.</li><li>Verificar las soluciones en la ecuación original para descartar <strong>soluciones extrañas</strong>.</li></ol><p>También se explorarán problemas que implican la manipulación de expresiones con múltiples variables, donde el objetivo es despejar una variable en términos de otras o simplificar una expresión compleja.</p>",
+    "summaryKey": "ai-cat-1756173477087-1",
+    "problem_ids": [
+      "q-ai-cat-1756173477087-1-0",
+      "q-ai-cat-1756173477087-1-1",
+      "q-ai-cat-1756173477087-1-2",
+      "q-ai-cat-1756173477087-1-3"
+    ]
+  },
+  {
+    "id": "ai-cat-1756173477087-2",
+    "title": "Sistemas de Ecuaciones Lineales y su Interpretación",
+    "description": "<p>Esta sección introduce los <strong>sistemas de ecuaciones lineales</strong>, que son un conjunto de dos o más ecuaciones con dos o más incógnitas que deben satisfacerse simultáneamente. Nos centraremos en sistemas de 2x2 (dos ecuaciones, dos incógnitas).</p><p>Los métodos de resolución principales incluyen:</p><ul><li><strong>Sustitución:</strong> Despejar una variable de una ecuación y sustituirla en la otra.</li><li><strong>Eliminación (Reducción):</strong> Multiplicar una o ambas ecuaciones por un número para que al sumarlas se elimine una variable.</li><li><strong>Igualación:</strong> Despejar la misma variable de ambas ecuaciones e igualar las expresiones.</li></ul><p>Gráficamente, la solución de un sistema de dos ecuaciones lineales en dos variables representa el <strong>punto de intersección</strong> de las líneas que cada ecuación describe. Si las líneas son paralelas, no hay solución; si son la misma línea, hay infinitas soluciones.</p>",
+    "summaryKey": "ai-cat-1756173477087-2",
+    "problem_ids": [
+      "q-ai-cat-1756173477087-2-0",
+      "q-ai-cat-1756173477087-2-1",
+      "q-ai-cat-1756173477087-2-2",
+      "q-ai-cat-1756173477087-2-3",
+      "q-ai-cat-1756173477087-2-4",
+      "q-ai-cat-1756173477087-2-5"
+    ]
+  },
+  {
+    "id": "ai-cat-1756173477087-3",
+    "title": "Aplicaciones Complejas de Sistemas de Ecuaciones",
+    "description": "<p>En esta última categoría, aplicarás tus conocimientos para resolver <strong>problemas verbales complejos</strong> que requieren la formulación de sistemas de ecuaciones lineales. La clave está en:</p><ol><li>Leer detenidamente el problema para identificar las <strong>incógnitas</strong> y asignarles variables.</li><li>Traducir las relaciones dadas en el problema a <strong>ecuaciones matemáticas</strong>.</li><li>Resolver el sistema de ecuaciones resultante utilizando el método más adecuado (sustitución, eliminación).</li><li>Interpretar la solución en el <strong>contexto del problema</strong>.</li></ol><p>Presta especial atención a las unidades, las proporciones (razones) y las condiciones específicas (como la suma total, diferencias de edad, o la cantidad de materiales) para construir el sistema correctamente. Estos problemas a menudo requieren un pensamiento crítico y una buena organización de la información.</p>",
+    "summaryKey": "ai-cat-1756173477087-3",
+    "problem_ids": [
+      "q-ai-cat-1756173477087-3-0",
+      "q-ai-cat-1756173477087-3-1",
+      "q-ai-cat-1756173477087-3-2",
+      "q-ai-cat-1756173477087-3-3",
+      "q-ai-cat-1756173477087-3-4",
+      "q-ai-cat-1756173477087-3-5",
+      "q-ai-cat-1756173477087-3-6",
+      "q-ai-cat-1756173477087-3-7"
+    ]
+  }
+];
+
+        const problemsById = {};
+        allProblemsData.forEach(p => { problemsById[p.id] = p; });
+        
+        let currentQuizProblems = [];
+        let currentCategory = null;
+        let completedCategories = JSON.parse(localStorage.getItem('completedQuizCategories')) || {};
+        let currentProblemIndex = 0;
+        let score = 0;
+        
+        const categorySelectionScreen = document.getElementById('category-selection-screen');
+        const categoryListEl = document.getElementById('category-list');
+        const overallProgressContainer = document.getElementById('overall-progress-container');
+        const overallScoreEl = document.getElementById('overall-score');
+        const showFinalResultsBtn = document.getElementById('show-final-results-btn');
+        const quizWrapperEl = document.getElementById('quiz-wrapper');
+        const summaryContainerEl = document.getElementById('summary-container');
+        const summaryContinueBtn = document.getElementById('summary-continue-btn');
+        const quizContainerEl = document.getElementById('quiz-container');
+        const headerEl = document.getElementById('problem-header');
+        const questionEl = document.getElementById('question-container');
+        const graphEl = document.getElementById('graph-container');
+        const optionsEl = document.getElementById('options-container');
+        const feedbackEl = document.getElementById('feedback-container');
+        const nextButton = document.getElementById('next-button');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreCounterEl = document.getElementById('score-counter');
+        const finalScreenEl = document.getElementById('final-screen');
+        const backToMenuBtn = document.getElementById('back-to-menu-btn');
+
+        function renderCategoryScreen() {
+            categoryListEl.innerHTML = '';
+            let totalCompleted = 0;
+            let totalPossibleScore = 0;
+            let totalUserScore = 0;
+
+            categories.forEach(cat => {
+                const li = document.createElement('li');
+                li.className = 'category-item';
+                li.dataset.categoryId = cat.id;
+                
+                const catProgress = completedCategories[cat.id];
+                let progressHTML = '';
+                if(catProgress) {
+                    li.classList.add('completed');
+                    if (catProgress.total > 0) {
+                        progressHTML = `<div class="progress-info">Completado: ${catProgress.score}/${catProgress.total}</div>`;
+                    }
+                    totalCompleted++;
+                    totalUserScore += catProgress.score;
+                    totalPossibleScore += cat.problem_ids.length;
+                }
+
+                li.innerHTML = `<h3>${cat.title}</h3><p>${cat.description.replace(/<[^>]*>?/gm, '').substring(0, 100)}...</p>${progressHTML}`;
+                li.onclick = () => {
+                    if (!li.classList.contains('completed')) {
+                        startCategory(cat.id);
+                    }
+                };
+                categoryListEl.appendChild(li);
+            });
+
+            if (Object.keys(completedCategories).length > 0) {
+                overallProgressContainer.classList.remove('hidden');
+                overallScoreEl.textContent = `Puntaje total: ${totalUserScore} de ${totalPossibleScore} correctas. Secciones completadas: ${totalCompleted} de ${categories.length}.`;
+            } else {
+                 overallProgressContainer.classList.add('hidden');
+            }
+
+            if (totalCompleted === categories.length && categories.length > 0) {
+                showFinalResultsBtn.classList.remove('hidden');
+            } else {
+                showFinalResultsBtn.classList.add('hidden');
+            }
+
+            quizWrapperEl.classList.add('hidden');
+            categorySelectionScreen.classList.remove('hidden');
+        }
+
+        function startCategory(categoryId) {
+            currentCategory = categories.find(c => c.id === categoryId);
+            if (!currentCategory) return;
+            
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            currentQuizProblems = currentCategory.problem_ids.map(id => problemsById[id]);
+            currentProblemIndex = 0;
+            score = 0;
+            
+            showSummary(currentCategory.id);
+        }
+
+        function showSummary(summaryKey) {
+            const summary = summaries[summaryKey];
+            if (!summary) {
+                 summaryContinueBtn.onclick(); return;
+            }
+            
+            const summaryTitleEl = document.getElementById('summary-title');
+            const keyConceptsEl = document.getElementById('summary-key-concepts');
+            const tipsListEl = document.getElementById('summary-tips-list');
+    
+            summaryTitleEl.textContent = `Preparación para: ${summary.title}`;
+            keyConceptsEl.innerHTML = summary.key_concepts_html;
+            
+            tipsListEl.innerHTML = '';
+            summary.tips.forEach(tip => {
+                const li = document.createElement('li');
+                li.textContent = tip;
+                tipsListEl.appendChild(li);
+            });
+            
+            renderMath();
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.add('hidden');
+            summaryContainerEl.classList.remove('hidden');
+        }
+
+        summaryContinueBtn.onclick = () => {
+            summaryContainerEl.classList.add('hidden');
+            if (currentQuizProblems && currentQuizProblems.length > 0) {
+                quizContainerEl.classList.remove('hidden');
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function renderProblem(index) {
+            optionsEl.innerHTML = '';
+            feedbackEl.style.display = 'none';
+            nextButton.classList.remove('visible');
+            graphEl.innerHTML = '';
+            optionsEl.className = '';
+
+            const problem = currentQuizProblems[index];
+            if (!problem) {
+                console.error("Could not find problem for index:", index, "in category:", currentCategory.title);
+                questionEl.innerHTML = "Error: No se pudo cargar la pregunta. Verifique que los datos sean correctos.";
+                return;
+            }
+
+            headerEl.textContent = `Pregunta ${index + 1} de ${currentQuizProblems.length}`;
+            questionEl.innerHTML = problem.text;
+            progressBar.style.width = `${((index) / currentQuizProblems.length) * 100}%`;
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            
+            if (problem.diagram && problem.diagram.code) {
+                graphEl.style.display = 'block';
+                graphEl.innerHTML = problem.diagram.code;
+            } else {
+                graphEl.style.display = 'none';
+            }
+            
+            const optionsHaveDiagrams = problem.options.some(opt => opt.diagram && opt.diagram.code);
+
+            if (optionsHaveDiagrams) {
+                 optionsEl.className = 'options-grid-with-graphs';
+                 problem.options.forEach((opt, i) => createOptionBlock(opt, i));
+            } else {
+                 problem.options.forEach((opt, i) => createOptionButton(opt, i));
+            }
+            renderMath();
+        }
+        
+        function createOptionButton(option, index) {
+            const button = document.createElement('button');
+            button.className = 'option-button';
+            button.dataset.index = index;
+            button.innerHTML = `<span class="label">${String.fromCharCode(65 + index)})</span> <span class="value">${option.text || ''}</span>`;
+            button.onclick = handleOptionClick;
+            optionsEl.appendChild(button);
+        }
+        
+        function createOptionBlock(option, index) {
+            const optionBlock = document.createElement('div');
+            optionBlock.className = 'option-block-graph';
+            optionBlock.dataset.index = index;
+            optionBlock.onclick = handleOptionClick;
+            let diagramHTML = option.diagram ? `<div class="option-graph-canvas-container">${option.diagram.code}</div>` : '';
+            optionBlock.innerHTML = `<div class="label">${String.fromCharCode(65 + index)}) ${option.text || ''}</div> ${diagramHTML}`;
+            optionsEl.appendChild(optionBlock);
+        }
+
+        function handleOptionClick(event) {
+            const problem = currentQuizProblems[currentProblemIndex];
+            const selectedIndex = parseInt(event.currentTarget.dataset.index, 10);
+            const correctIndex = problem.correct;
+            
+            const correctButton = document.querySelector(`[data-index="${correctIndex}"]`);
+            if (correctButton) correctButton.classList.add('correct');
+            
+            let isAnswerCorrect = false;
+            const selectedButton = event.currentTarget;
+            if (selectedIndex === correctIndex) {
+                score++;
+                isAnswerCorrect = true;
+            } else {
+                selectedButton.classList.add('incorrect');
+            }
+            
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            document.querySelectorAll('.option-button, .option-block-graph').forEach(btn => { btn.classList.add('disabled'); btn.onclick = null; });
+            progressBar.style.width = `${((currentProblemIndex + 1) / currentQuizProblems.length) * 100}%`;
+            
+            feedbackEl.className = isAnswerCorrect ? 'feedback-container correct' : 'feedback-container incorrect';
+            const feedbackTitle = isAnswerCorrect ? `<div id="feedback-title">${icons.check} Correcto</div>` : `<div id="feedback-title">${icons.x} Incorrecto</div>`;
+            feedbackEl.innerHTML = `${feedbackTitle}${problem.explanation}`;
+            
+            renderMath();
+            feedbackEl.style.display = 'block';
+            if (currentProblemIndex < currentQuizProblems.length - 1) { nextButton.textContent = 'Siguiente →'; } 
+            else { nextButton.textContent = 'Finalizar Sección'; }
+            nextButton.classList.add('visible');
+        }
+
+        nextButton.onclick = () => {
+            currentProblemIndex++;
+            if (currentProblemIndex < currentQuizProblems.length) {
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function endOfCategory() {
+            completedCategories[currentCategory.id] = {
+                score: score,
+                total: currentQuizProblems.length
+            };
+            localStorage.setItem('completedQuizCategories', JSON.stringify(completedCategories));
+            
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            const percentage = currentQuizProblems.length > 0 ? Math.round((score / currentQuizProblems.length) * 100) : 100;
+            document.getElementById('final-title').textContent = `Sección Completada: ${currentCategory.title}`;
+            document.getElementById('final-message').textContent = currentQuizProblems.length > 0 ? `¡Gran trabajo! Has completado esta sección.` : `¡Concepto explorado! Ahora puedes continuar con la siguiente sección.`;
+            document.getElementById('final-score').textContent = currentQuizProblems.length > 0 ? `${score} / ${currentQuizProblems.length}` : '✔';
+            const finalPercentageEl = document.getElementById('final-percentage');
+            if (currentQuizProblems.length > 0) {
+                finalPercentageEl.textContent = `(${percentage}%)`;
+                finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            } else {
+                finalPercentageEl.textContent = '';
+            }
+            backToMenuBtn.textContent = 'Volver al Menú';
+            backToMenuBtn.onclick = () => {
+                finalScreenEl.classList.add('hidden');
+                renderCategoryScreen();
+            };
+        }
+        
+        showFinalResultsBtn.onclick = () => {
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            summaryContainerEl.classList.add('hidden');
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            let totalScore = 0;
+            let totalProblems = 0;
+            Object.values(completedCategories).forEach(cat => {
+                totalScore += cat.score;
+                if (cat.total > 0) {
+                    totalProblems += cat.total;
+                }
+            });
+
+            const percentage = totalProblems > 0 ? Math.round((totalScore / totalProblems) * 100) : 0;
+            document.getElementById('final-title').textContent = '¡Resumen Final del Desafío!';
+            document.getElementById('final-message').textContent = '¡Felicidades! Has completado todos los temas. Este es tu rendimiento general.';
+            document.getElementById('final-score').textContent = `${totalScore} / ${totalProblems}`;
+            const finalPercentageEl = document.getElementById('final-percentage');
+            finalPercentageEl.textContent = `(${percentage}%)`;
+            finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            
+            backToMenuBtn.textContent = 'Reiniciar Desafío';
+            backToMenuBtn.onclick = () => {
+                localStorage.removeItem('completedQuizCategories');
+                window.location.reload();
+            };
+        };
+        
+        renderCategoryScreen();
+        renderMath();
+    });
+    </script>
+</body>
+</html>
+  
